@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Rudraksha Verification • AstroVeda Divine Services</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 30% 10%, #1a0e2b 0%, #0b0418 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            margin: 0;
+            position: relative;
+            color: #f5f0e7;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><circle cx="30" cy="40" r="1.2" fill="%23d8b4fe" opacity="0.18"/><circle cx="210" cy="160" r="0.8" fill="%23c4b5fd" opacity="0.2"/><circle cx="110" cy="250" r="1" fill="%23e9d5ff" opacity="0.15"/><circle cx="270" cy="90" r="0.6" fill="%23f0e6ff" opacity="0.2"/></svg>');
+            background-size: 280px 280px;
+            pointer-events: none;
+        }
+
+        .certificate-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(18, 9, 31, 0.8);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(196, 181, 253, 0.18);
+            border-radius: 3.5rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(216, 180, 254, 0.2), 0 0 80px rgba(168, 85, 247, 0.3);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .certificate-wrapper:hover {
+            box-shadow: 0 35px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(216,180,254,0.35), 0 0 120px rgba(168,85,247,0.4);
+        }
+
+        .cert-header {
+            padding: 2.8rem 2.5rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(196, 181, 253, 0.2);
+            position: relative;
+            background: linear-gradient(180deg, rgba(168,85,247,0.08) 0%, rgba(18,9,31,0) 90%);
+        }
+
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(216, 180, 254, 0.12);
+            backdrop-filter: blur(12px);
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(216, 180, 254, 0.25);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            color: #e9d5ff;
+        }
+
+        .brand-badge i {
+            color: #c084fc;
+            font-size: 1rem;
+        }
+
+        .company-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.9rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            background: linear-gradient(135deg, #f0e6ff 0%, #d8b4fe 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .company-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #c4b5fd;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .certificate-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #f5f0e7;
+            margin-top: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .certificate-title i {
+            color: #c084fc;
+            font-size: 1.4rem;
+        }
+
+        .verification-badge {
+            margin-top: 1.1rem;
+            background: rgba(34, 197, 94, 0.18);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            color: #86efac;
+            padding: 0.4rem 1.6rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .cert-body {
+            padding: 2rem 2.2rem 1.8rem;  /* slightly reduced side padding to give images more room */
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        /* Image Gallery – now images are as large as possible */
+        .image-gallery {
+            display: flex;
+            flex-wrap: nowrap;          /* single row always */
+            gap: 1.4rem;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .image-card {
+            flex: 1 1 0%;              /* equal width, scale to fit */
+            min-width: 0;              /* allow shrinking */
+            background: rgba(12, 6, 22, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 1rem 1rem 0.6rem;  /* slightly reduced padding for larger image area */
+            border: 1px solid rgba(196, 181, 253, 0.2);
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(216, 180, 254, 0.45);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;               /* let height be determined by aspect ratio */
+            max-height: none;           /* REMOVED restriction so images can be large */
+            object-fit: contain;
+            border-radius: 1.2rem;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            margin-bottom: 0.7rem;
+        }
+
+        .image-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #d8b4fe;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.4rem;
+            background: rgba(22, 11, 36, 0.5);
+            backdrop-filter: blur(18px);
+            padding: 1.8rem;
+            border-radius: 2.4rem;
+            border: 1px solid rgba(196, 181, 253, 0.18);
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            font-weight: 600;
+            color: #a78bfa;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f5f0e7;
+            word-break: break-word;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .detail-value i {
+            color: #c084fc;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .product-id-highlight {
+            background: rgba(168, 85, 247, 0.15);
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            letter-spacing: 0.03em;
+            color: #e9d5ff;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .observation-box {
+            background: rgba(15, 8, 27, 0.75);
+            backdrop-filter: blur(22px);
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            border-left: 5px solid #c084fc;
+            border-top: 1px solid rgba(196, 181, 253, 0.2);
+            border-right: 1px solid rgba(196, 181, 253, 0.2);
+            border-bottom: 1px solid rgba(196, 181, 253, 0.2);
+        }
+
+        .observation-text {
+            font-style: italic;
+            font-weight: 500;
+            color: #e9d5ff;
+            font-size: 1.1rem;
+            margin-bottom: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .conclusion {
+            font-weight: 700;
+            color: #c4b5fd;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .guarantee-strip {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 3rem;
+            padding: 0.9rem 1.8rem;
+            color: #fcd34d;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            backdrop-filter: blur(12px);
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .cert-footer {
+            padding: 1.8rem 2.8rem 2.5rem;
+            border-top: 1px solid rgba(196, 181, 253, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(12, 6, 22, 0.5);
+            backdrop-filter: blur(14px);
+            font-size: 0.9rem;
+            color: #c4b5fd;
+            gap: 1.2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #d8b4fe;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: #a78bfa;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-links a:hover {
+            color: #e9d5ff;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #c4b5fd;
+        }
+
+        @media (max-width: 600px) {
+            .certificate-wrapper {
+                border-radius: 2.2rem;
+            }
+            .company-name {
+                font-size: 2.2rem;
+            }
+            .cert-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .image-gallery {
+                gap: 0.8rem;
+            }
+            .image-card {
+                padding: 0.7rem 0.7rem 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="certificate-wrapper">
+        <header class="cert-header">
+            <div class="brand-badge">
+                <i class="fas fa-om"></i>
+                <span>AstroVeda Divine Services</span>
+            </div>
+            <h1 class="company-name">AstroVeda</h1>
+            <p class="company-subtitle">Cosmic Wisdom • Authentic Rituals</p>
+            <div class="certificate-title">
+                <i class="fas fa-certificate"></i>
+                Rudraksha Verification Certificate
+            </div>
+            <div class="verification-badge">
+                <i class="fas fa-shield-alt"></i> Lab Authenticated • Genuine Bead
+            </div>
+        </header>
+
+        <div class="cert-body">
+            <!-- Front & Back images always on same row – now as large as possible -->
+            <div class="image-gallery">
+                <div class="image-card">
+                    <img src="12-02-Front.jpg" alt="Rudraksha Front View" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Crect width=%22180%22 height=%22180%22 fill=%22%23221833%22/%3E%3Ctext x=%2290%22 y=%2295%22 font-size=%2214%22 fill=%22%23c4b5fd%22 text-anchor=%22middle%22%3EFront View%3C/text%3E%3C/svg%3E';">
+                    <div class="image-label"><i class="far fa-image"></i> Front View</div>
+                </div>
+                <div class="image-card">
+                    <img src="12-02-Back.jpg" alt="Rudraksha Back View" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Crect width=%22180%22 height=%22180%22 fill=%22%23221833%22/%3E%3Ctext x=%2290%22 y=%2295%22 font-size=%2214%22 fill=%22%23c4b5fd%22 text-anchor=%22middle%22%3EBack View%3C/text%3E%3C/svg%3E';">
+                    <div class="image-label"><i class="far fa-image"></i> Back View</div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-tag"></i> Product No.</span>
+                    <span class="detail-value"><span class="product-id-highlight">026-N12-002</span></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-ruler-combined"></i> Dimensions (mm)</span>
+                    <span class="detail-value">27.3 × 22.4 × 17.1</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-weight-hanging"></i> Weight</span>
+                    <span class="detail-value">3.87 g</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-star-of-david"></i> Mukhi Count</span>
+                    <span class="detail-value">12 Mukhi</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-shapes"></i> Shape</span>
+                    <span class="detail-value">Oval</span>
+                </div>
+            </div>
+
+            <div class="observation-box">
+                <div class="observation-text">
+                    <i class="fas fa-microscope" style="margin-right: 0.5rem; color: #c084fc;"></i> 
+                    The bead contains 12 natural mukhi lines under magnification.
+                </div>
+                <div class="conclusion">
+                    <i class="fas fa-check-circle" style="color: #86efac;"></i> 
+                    This bead is verified as a genuine Twelve Mukhi Rudraksha based on laboratory examination with no evidence of tampering or artificial materials detected on its surface.
+                </div>
+            </div>
+
+            <div class="guarantee-strip">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span><strong>Money-Back Guarantee:</strong> If this Rudraksha bead is proven artificial, duplicate, or non-genuine, it shall be eligible for a full refund subject to verification.</span>
+            </div>
+        </div>
+
+        <footer class="cert-footer">
+            <div class="footer-brand">
+                <i class="fas fa-moon"></i> AstroVeda • All Astrology Services
+            </div>
+            <div class="footer-links">
+                <div class="contact-info">
+                    <span class="contact-item"><i class="fas fa-envelope"></i> support@astroveda.com</span>
+                    <span class="contact-item"><i class="fas fa-phone-alt"></i> +977-1-4XXXXXX</span>
+                    <span class="contact-item"><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</span>
+                </div>
+                <a href="#"><i class="fas fa-globe"></i> www.astroveda.com</a>
+            </div>
+            <div style="width:100%; margin-top:0.4rem; font-size:0.75rem; color:#7c6ba0; text-align:center;">
+                © 2026 AstroVeda Divine Services — Horoscope • Kundli • Gemstones • Rudraksha • Puja Services
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
